@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Search } from 'lucide-react';
+import { Circle, CircleCheck, RefreshCw, Search } from 'lucide-react';
 import { useUser } from "../UserState.jsx";
 import { getAllFromStore } from "../db.js";
 import { sortProjects, archiveProject, deleteProject } from "../LearnLeaf_Functions.jsx";
@@ -151,9 +151,9 @@ export default function ProjectsPage() {
                         <div style={{ height: "100%", borderRadius: "3px", background: "#355147", width: `${pct}%`, transition: "width 600ms ease" }} />
                       </div>
                       <div style={{ display: "flex", gap: "10px", marginTop: "6px", fontSize: "0.72rem", color: "#9ca3af" }}>
-                        <span style={{ color: "#355147", fontWeight: 500 }}>✓ {project.statusCounts.Completed}</span>
-                        <span style={{ color: "#5B8E9F", fontWeight: 500 }}>⟳ {project.statusCounts.InProgress}</span>
-                        <span style={{ fontWeight: 500 }}>○ {project.statusCounts.NotStarted}</span>
+                        <span style={{ color: "#355147", fontWeight: 500, display:"inline-flex",alignItems:"center",gap:"4px" }}><CircleCheck size={12} aria-hidden="true" />{project.statusCounts.Completed}</span>
+                        <span style={{ color: "#5B8E9F", fontWeight: 500, display:"inline-flex",alignItems:"center",gap:"4px" }}><RefreshCw size={12} aria-hidden="true" />{project.statusCounts.InProgress}</span>
+                        <span style={{ fontWeight: 500, display:"inline-flex",alignItems:"center",gap:"4px" }}><Circle size={12} aria-hidden="true" />{project.statusCounts.NotStarted}</span>
                       </div>
                     </div>
                   )}

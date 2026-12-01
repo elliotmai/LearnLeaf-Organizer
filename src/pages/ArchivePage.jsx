@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Search } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import { useUser } from "../UserState.jsx";
 import { getAllFromStore } from "../db.js";
 import { deleteTask, editTask, deleteSubject, deleteProject, reactivateSubject, reactivateProject, sortTasks, sortSubjects, sortProjects, formatDateDisplay } from "../LearnLeaf_Functions.jsx";
@@ -18,7 +18,7 @@ const SectionHeader = ({ title, count, open, onToggle, color }) => (
       <span style={{ fontFamily:"Playfair Display,serif",fontWeight:700,fontSize:"1rem",color }}>{title}</span>
       <span style={{ fontSize:"0.78rem",background:"#f3f4f6",color:"#6b7280",borderRadius:"999px",padding:"2px 8px",fontWeight:500 }}>{count}</span>
     </div>
-    <span style={{ color:"#9ca3af",fontSize:"1.2rem",transition:"transform 200ms",transform:open?"rotate(180deg)":"none" }}>⌄</span>
+    <ChevronDown size={20} color="#9ca3af" aria-hidden="true" style={{ transition:"transform 200ms",transform:open?"rotate(180deg)":"none" }} />
   </button>
 );
 
