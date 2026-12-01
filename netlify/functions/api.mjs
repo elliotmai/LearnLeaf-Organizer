@@ -15,7 +15,7 @@
  *      tokens should be made; see netlify/lib/apiTokens.mjs.
  *   2. Legacy: the user document in `users` whose `apiTokenHash` field matches,
  *      or whose `apiTokenHashes` array contains it (made with
- *      `node scripts/make-api-token.mjs`). Still honoured so old tokens work.
+ *      `node scripts/make-api-token.mjs`). Still honored so old tokens work.
  * That user's id is the only data it will touch. No user id, email or token
  * lives in the environment; only hashes are stored.
  *
@@ -162,7 +162,7 @@ function zonedToDate(dateStr, timeStr = '00:00:00') {
 }
 
 // Old records may hold dates as Firestore Timestamps, JS Dates, ISO strings or {seconds}.
-// Normalise whatever is there; anything unreadable becomes null (shown as empty).
+// Normalize whatever is there; anything unreadable becomes null (shown as empty).
 function toJsDate(v) {
   if (!v) return null;
   let d = null;

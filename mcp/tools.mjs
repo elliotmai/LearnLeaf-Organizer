@@ -35,7 +35,7 @@ const subjectFields = {
   subjectName: s('Subject (class) name.'),
   subjectSemester: s('Semester, e.g. "Fall 2026".'),
   subjectDescription: s('Description.'),
-  subjectColor: s('Hex colour, e.g. "#355147".'),
+  subjectColor: s('Hex color, e.g. "#355147".'),
   subjectStatus: s('Status. Use "Archived" to archive (subjects cannot be deleted).', { enum: SUBJECT_STATUS }),
 };
 const projectFields = {

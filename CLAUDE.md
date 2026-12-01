@@ -23,7 +23,7 @@ Rules that make it useful rather than decorative:
   the human has nothing to do, do not write a `YOU:` line at all.
 - **Say `NOTHING` when it is true.** A block that always finds something for
   someone to do teaches people to ignore it.
-- **Keep it under about 15 words.** It has to survive being summarised into
+- **Keep it under about 15 words.** It has to survive being summarized into
   the session's status line, which is where the dashboard actually reads it.
 
 ## Push straight to main
