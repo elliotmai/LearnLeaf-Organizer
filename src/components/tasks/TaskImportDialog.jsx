@@ -330,7 +330,7 @@ export default function TaskImportDialog({ open, onClose, subjects = [], project
                                   {(key === "taskStatus" ? STATUS_OPTIONS : PRIORITY_OPTIONS).map(opt => (
                                     <option key={opt} value={opt}>{opt}</option>
                                   ))}
-                                  {/* Keep an unrecognised value visible instead of silently blanking it. */}
+                                  {/* Keep an unrecognized value visible instead of silently blanking it. */}
                                   {draft[key] && ![...STATUS_OPTIONS, ...PRIORITY_OPTIONS].includes(draft[key]) && (
                                     <option value={draft[key]}>{draft[key]}</option>
                                   )}

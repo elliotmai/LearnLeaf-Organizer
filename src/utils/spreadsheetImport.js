@@ -7,7 +7,7 @@
  */
 import { parse, isValid } from 'date-fns';
 
-/** Column order used when the pasted data has no recognisable header row. */
+/** Column order used when the pasted data has no recognizable header row. */
 export const IMPORT_COLUMNS = [
   { key: 'taskName',        label: 'Task Name',   required: true, width: 175,
     aliases: ['task name', 'task', 'name', 'title', 'assignment', 'assignment name', 'to do'] },
@@ -225,7 +225,7 @@ export function normalizePriority(value) {
 }
 
 /**
- * Validate and normalise one draft.
+ * Validate and normalize one draft.
  * Returns { errors, values } where errors is keyed by column key and values
  * holds the cleaned fields ready to hand to addTask().
  */
@@ -241,23 +241,23 @@ export function validateDraft(draft) {
   values.projectName = String(draft.projectName || '').trim();
 
   const status = normalizeStatus(draft.taskStatus);
-  if (status === null) errors.taskStatus = `Unrecognised status — use ${STATUS_OPTIONS.join(', ')}`;
+  if (status === null) errors.taskStatus = `Unrecognized status — use ${STATUS_OPTIONS.join(', ')}`;
   values.taskStatus = status || 'Not Started';
 
   const priority = normalizePriority(draft.taskPriority);
-  if (priority === null) errors.taskPriority = `Unrecognised priority — use ${PRIORITY_OPTIONS.join(', ')}`;
+  if (priority === null) errors.taskPriority = `Unrecognized priority — use ${PRIORITY_OPTIONS.join(', ')}`;
   values.taskPriority = priority || 'Medium';
 
   const startDate = normalizeDate(draft.startDate);
-  if (startDate === null) errors.startDate = 'Unrecognised date — try MM/DD/YYYY';
+  if (startDate === null) errors.startDate = 'Unrecognized date — try MM/DD/YYYY';
   values.startDate = startDate || '';
 
   const dueDate = normalizeDate(draft.dueDate);
-  if (dueDate === null) errors.dueDate = 'Unrecognised date — try MM/DD/YYYY';
+  if (dueDate === null) errors.dueDate = 'Unrecognized date — try MM/DD/YYYY';
   values.dueDate = dueDate || '';
 
   const dueTime = normalizeTime(draft.dueTime);
-  if (dueTime === null) errors.dueTime = 'Unrecognised time — try 2:30 PM or 14:30';
+  if (dueTime === null) errors.dueTime = 'Unrecognized time — try 2:30 PM or 14:30';
   values.dueTime = dueTime || '';
 
   // Mirrors TaskForm: a due time without a due date has nothing to anchor to.
