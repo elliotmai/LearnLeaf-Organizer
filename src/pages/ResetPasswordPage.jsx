@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { resetPassword } from "../LearnLeaf_Functions.jsx";
+import { ArrowLeft } from 'lucide-react';
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("");
@@ -35,7 +36,7 @@ export default function ResetPasswordPage() {
             </button>
           </form>
           <div style={{ marginTop:"20px",textAlign:"center",fontSize:"0.875rem" }}>
-            <Link to="/" style={{ color:"#355147",textDecoration:"none",fontWeight:500 }}>← Back to Login</Link>
+            <Link to="/" style={{ color:"#355147",textDecoration:"none",fontWeight:500,display:"inline-flex",alignItems:"center",gap:"4px" }}><ArrowLeft size={16} aria-hidden="true" /> Back to Login</Link>
           </div>
         </div>
       </div>

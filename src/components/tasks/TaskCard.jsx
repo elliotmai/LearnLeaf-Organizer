@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { formatDateDisplay, formatTimeDisplay } from "../../LearnLeaf_Functions.jsx";
 import { useUser } from "../../UserState.jsx";
+import { Pencil, Trash2, TriangleAlert } from 'lucide-react';
 
 const STATUS_COLORS = { "Not Started":"#6b7280", "In Progress":"#3d6e7d", "Completed":"#355147" };
 const STATUS_BG     = { "Not Started":"#f3f4f6", "In Progress":"rgba(91,142,159,0.12)", "Completed":"rgba(53,81,71,0.1)" };
@@ -46,17 +47,17 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange, onVie
             </h3>
           </button>
           <div style={{ display:"flex",gap:"4px",flexShrink:0 }}>
-            <button onClick={(e) => { e.stopPropagation(); onEdit(task); }} title="Edit"
+            <button onClick={(e) => { e.stopPropagation(); onEdit(task); }} title="Edit" aria-label="Edit task"
               style={{ width:"28px",height:"28px",borderRadius:"8px",border:"none",background:"transparent",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",color:"#9F6C5B",fontSize:"14px",transition:"all 150ms" }}
               onMouseEnter={e => e.currentTarget.style.background="#f3f4f6"}
               onMouseLeave={e => e.currentTarget.style.background="transparent"}>
-              ✎
+              <Pencil size={15} aria-hidden="true" />
             </button>
-            <button onClick={(e) => { e.stopPropagation(); onDelete(task.taskId); }} title="Delete"
+            <button onClick={(e) => { e.stopPropagation(); onDelete(task.taskId); }} title="Delete" aria-label="Delete task"
               style={{ width:"28px",height:"28px",borderRadius:"8px",border:"none",background:"transparent",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",color:"#F3161E",fontSize:"14px",transition:"all 150ms" }}
               onMouseEnter={e => e.currentTarget.style.background="rgba(243,22,30,0.08)"}
               onMouseLeave={e => e.currentTarget.style.background="transparent"}>
-              ✕
+              <Trash2 size={15} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -81,7 +82,7 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange, onVie
           {/* Due date */}
           {task.taskDueDate && (
             <span style={{ fontSize:"0.72rem",color:isOverdue?"#F3161E":"#6b7280",fontWeight:isOverdue?600:400,display:"flex",alignItems:"center",gap:"3px" }}>
-              {isOverdue ? "⚠ " : ""}
+              {isOverdue ? <TriangleAlert size={12} aria-hidden="true" /> : null}
               Due {formatDateDisplay(task.taskDueDate, user?.dateFormat)}
               {task.taskDueTime ? " " + formatTimeDisplay(task.taskDueTime, user?.timeFormat) : ""}
             </span>

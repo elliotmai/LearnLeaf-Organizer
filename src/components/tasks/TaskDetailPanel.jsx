@@ -2,6 +2,7 @@ import React from "react";
 import Sidebar from "../ui/Sidebar.jsx";
 import { formatDateDisplay, formatTimeDisplay } from "../../LearnLeaf_Functions.jsx";
 import { useUser } from "../../UserState.jsx";
+import { TriangleAlert } from 'lucide-react';
 
 const STATUS_COLORS = { "Not Started":"#6b7280", "In Progress":"#3d6e7d", "Completed":"#355147" };
 const STATUS_BG     = { "Not Started":"#f3f4f6", "In Progress":"rgba(91,142,159,0.12)", "Completed":"rgba(53,81,71,0.1)" };
@@ -77,7 +78,7 @@ export default function TaskDetailPanel({ open, onClose, task, onEdit, onDelete 
                 <div style={{ display:"flex", gap:"8px", alignItems:"center" }}>
                   <span style={{ fontSize:"0.75rem", color:"#9ca3af", width:"38px" }}>Due</span>
                   <span style={{ fontWeight:600, color:isOverdue?"#F3161E":"#374151" }}>
-                    {isOverdue ? "⚠ " : ""}{formatDateDisplay(task.taskDueDate, user?.dateFormat)}
+                    {isOverdue ? <TriangleAlert size={13} aria-hidden="true" style={{ verticalAlign:"-2px", marginRight:"3px" }} /> : null}{formatDateDisplay(task.taskDueDate, user?.dateFormat)}
                     {task.taskDueTime ? " at " + formatTimeDisplay(task.taskDueTime, user?.timeFormat) : ""}
                   </span>
                 </div>

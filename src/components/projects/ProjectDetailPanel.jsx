@@ -3,6 +3,7 @@ import Sidebar from "../ui/Sidebar.jsx";
 import { formatDateDisplay } from "../../LearnLeaf_Functions.jsx";
 import { useUser } from "../../UserState.jsx";
 import { useNavigate } from "react-router-dom";
+import { Circle, CircleCheck, RefreshCw, TriangleAlert } from 'lucide-react';
 
 function DetailRow({ label, children }) {
   return (
@@ -34,7 +35,7 @@ export default function ProjectDetailPanel({ open, onClose, project, onEdit, onA
         </h2>
         {project.projectDueDate && (
           <span style={{ fontSize:"0.8rem", color:isDue?"#F3161E":"#9ca3af", fontWeight:isDue?600:400 }}>
-            {isDue ? "⚠ Overdue · " : "Due "}
+            {isDue ? <><TriangleAlert size={13} aria-hidden="true" style={{ verticalAlign:"-2px", marginRight:"3px" }} />Overdue · </> : "Due "}
             {formatDateDisplay(project.projectDueDate, user?.dateFormat)}
           </span>
         )}
@@ -53,9 +54,9 @@ export default function ProjectDetailPanel({ open, onClose, project, onEdit, onA
                 <div style={{ height:"100%", borderRadius:"4px", background:"#355147", width:`${pct}%`, transition:"width 600ms ease" }}/>
               </div>
               <div style={{ display:"flex", gap:"14px", fontSize:"0.8rem" }}>
-                <span style={{ color:"#355147", fontWeight:600 }}>✓ {project.statusCounts?.Completed||0} done</span>
-                <span style={{ color:"#5B8E9F", fontWeight:600 }}>⟳ {project.statusCounts?.InProgress||0} in progress</span>
-                <span style={{ color:"#9ca3af", fontWeight:500 }}>○ {project.statusCounts?.NotStarted||0} not started</span>
+                <span style={{ color:"#355147", fontWeight:600, display:"inline-flex",alignItems:"center",gap:"4px" }}><CircleCheck size={14} aria-hidden="true" />{project.statusCounts?.Completed||0} done</span>
+                <span style={{ color:"#5B8E9F", fontWeight:600, display:"inline-flex",alignItems:"center",gap:"4px" }}><RefreshCw size={14} aria-hidden="true" />{project.statusCounts?.InProgress||0} in progress</span>
+                <span style={{ color:"#9ca3af", fontWeight:500, display:"inline-flex",alignItems:"center",gap:"4px" }}><Circle size={14} aria-hidden="true" />{project.statusCounts?.NotStarted||0} not started</span>
               </div>
             </div>
           </DetailRow>

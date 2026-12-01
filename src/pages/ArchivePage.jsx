@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { ChevronDown, Search } from 'lucide-react';
 import { useUser } from "../UserState.jsx";
 import { getAllFromStore } from "../db.js";
 import { deleteTask, editTask, deleteSubject, deleteProject, reactivateSubject, reactivateProject, sortTasks, sortSubjects, sortProjects, formatDateDisplay } from "../LearnLeaf_Functions.jsx";
@@ -17,7 +18,7 @@ const SectionHeader = ({ title, count, open, onToggle, color }) => (
       <span style={{ fontFamily:"Playfair Display,serif",fontWeight:700,fontSize:"1rem",color }}>{title}</span>
       <span style={{ fontSize:"0.78rem",background:"#f3f4f6",color:"#6b7280",borderRadius:"999px",padding:"2px 8px",fontWeight:500 }}>{count}</span>
     </div>
-    <span style={{ color:"#9ca3af",fontSize:"1.2rem",transition:"transform 200ms",transform:open?"rotate(180deg)":"none" }}>⌄</span>
+    <ChevronDown size={20} color="#9ca3af" aria-hidden="true" style={{ transition:"transform 200ms",transform:open?"rotate(180deg)":"none" }} />
   </button>
 );
 
@@ -157,9 +158,7 @@ export default function ArchivePage() {
           <div style={{ position:"relative" }}>
             <input className="ll-input" placeholder="Search archive..." value={search} onChange={e => setSearch(e.target.value)}
               style={{ paddingLeft:"32px",width:"240px" }} />
-            <svg style={{ position:"absolute",left:"9px",top:"50%",transform:"translateY(-50%)",width:"14px",height:"14px",color:"#9ca3af" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
-            </svg>
+            <Search aria-hidden="true" strokeWidth={2} style={{ position:"absolute",left:"9px",top:"50%",transform:"translateY(-50%)",width:"14px",height:"14px",color:"#9ca3af" }} />
           </div>
         </div>
 

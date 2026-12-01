@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ChevronDown, ChevronUp, ListFilter, Search } from 'lucide-react';
 
 export default function FilterBar({ filterCriteria, onChange, onClear, subjects = [], projects = [], showProject = true }) {
   const [expanded, setExpanded] = useState(false);
@@ -9,9 +10,7 @@ export default function FilterBar({ filterCriteria, onChange, onClear, subjects 
       <div style={{ padding: "12px 16px", display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
         {/* Search */}
         <div style={{ flex: "1 1 200px", position: "relative" }}>
-          <svg style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", width: "16px", height: "16px", color: "#9ca3af" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-          </svg>
+          <Search aria-hidden="true" strokeWidth={2} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", width: "16px", height: "16px", color: "#9ca3af" }} />
           <input
             className="ll-input"
             style={{ paddingLeft: "34px" }}
@@ -40,10 +39,8 @@ export default function FilterBar({ filterCriteria, onChange, onClear, subjects 
 
         <button onClick={() => setExpanded(!expanded)}
           style={{ display: "flex", alignItems: "center", gap: "4px", padding: "8px 12px", borderRadius: "10px", border: "1px solid #e5e9e8", background: "none", cursor: "pointer", fontSize: "0.8rem", fontWeight: 500, color: "#6b7280", whiteSpace: "nowrap" }}>
-          <svg style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h18M6 8h12M10 12h4" />
-          </svg>
-          More {expanded ? "▲" : "▼"}
+          <ListFilter aria-hidden="true" size={14} strokeWidth={2} />
+          More {expanded ? <ChevronUp aria-hidden="true" size={14} /> : <ChevronDown aria-hidden="true" size={14} />}
         </button>
 
         {hasFilters && (

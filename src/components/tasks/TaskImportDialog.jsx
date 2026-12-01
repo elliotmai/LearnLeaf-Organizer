@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { addTask, addSubject, addProject } from "../../LearnLeaf_Functions.jsx";
+import { ArrowLeft, X } from 'lucide-react';
 import {
   IMPORT_COLUMNS, STATUS_OPTIONS, PRIORITY_OPTIONS,
   parseDelimited, rowsToDrafts, validateDraft, isBlankDraft, blankDraft,
@@ -216,8 +217,8 @@ export default function TaskImportDialog({ open, onClose, subjects = [], project
           </div>
           <button onClick={onClose} disabled={step === "importing"}
             aria-label="Close"
-            style={{ width: "32px", height: "32px", borderRadius: "8px", border: "none", background: "#f3f4f6", cursor: step === "importing" ? "default" : "pointer", color: "#6b7280", fontSize: "16px", flexShrink: 0 }}>
-            ✕
+            style={{ width: "32px", height: "32px", borderRadius: "8px", border: "none", background: "#f3f4f6", cursor: step === "importing" ? "default" : "pointer", color: "#6b7280", fontSize: "16px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -345,8 +346,8 @@ export default function TaskImportDialog({ open, onClose, subjects = [], project
                           ))}
                           <td style={{ ...tdStyle, textAlign: "center" }}>
                             <button onClick={() => removeRow(rowIndex)} aria-label={`Remove row ${rowIndex + 1}`}
-                              style={{ border: "none", background: "none", cursor: "pointer", color: "#9ca3af", fontSize: "14px", padding: "4px" }}>
-                              ✕
+                              style={{ border: "none", background: "none", cursor: "pointer", color: "#9ca3af", fontSize: "14px", padding: "4px", display: "inline-flex" }}>
+                              <X size={16} aria-hidden="true" />
                             </button>
                           </td>
                         </tr>
@@ -379,7 +380,7 @@ export default function TaskImportDialog({ open, onClose, subjects = [], project
           <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 24px", borderTop: "1px solid #f0f4f2", flexShrink: 0, flexWrap: "wrap" }}>
             <div>
               {step === "review" && (
-                <button className="btn-secondary" onClick={() => setStep("input")}>← Back</button>
+                <button className="btn-secondary" onClick={() => setStep("input")} style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><ArrowLeft size={16} aria-hidden="true" /> Back</button>
               )}
             </div>
             <div style={{ display: "flex", gap: "12px" }}>

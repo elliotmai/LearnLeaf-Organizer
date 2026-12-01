@@ -11,6 +11,7 @@ import FilterBar from "../components/ui/FilterBar.jsx";
 import LoadingSpinner from "../components/ui/LoadingSpinner.jsx";
 import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
 import Toast from "../components/ui/Toast.jsx";
+import { CircleCheck } from 'lucide-react';
 
 function applyFilters(tasks, f) {
   return tasks.filter(t => {
@@ -148,7 +149,7 @@ export default function TasksPage() {
         {loading ? <LoadingSpinner /> : (
           filtered.length === 0 ? (
             <div style={{ textAlign: "center", padding: "60px 20px", color: "#9ca3af" }}>
-              <div style={{ fontSize: "48px", marginBottom: "12px" }}>✓</div>
+              <CircleCheck size={48} strokeWidth={1.5} aria-hidden="true" style={{ marginBottom: "12px" }} />
               <p style={{ fontSize: "1rem", fontWeight: 500 }}>
                 {tasks.length === 0 ? "No tasks yet — add one to get started!" : "No tasks match your filters"}
               </p>
