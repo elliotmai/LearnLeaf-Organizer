@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Menu, X } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { logoutUser } from "../../LearnLeaf_Functions.jsx";
 import { useUser } from "../../UserState.jsx";
@@ -62,11 +63,7 @@ export default function TopBar() {
               </button>
               <button className="ll-mobile-only" onClick={() => setMenuOpen(!menuOpen)}
                 style={{padding:"8px",borderRadius:"10px",background:"none",border:"none",cursor:"pointer",color:"#355147"}}>
-                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  {menuOpen
-                    ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
-                    : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/>}
-                </svg>
+                {menuOpen ? <X size={22} strokeWidth={2} aria-hidden="true" /> : <Menu size={22} strokeWidth={2} aria-hidden="true" />}
               </button>
             </div>
           </div>

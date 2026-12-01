@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { Search } from 'lucide-react';
 import { useUser } from "../UserState.jsx";
 import { getAllFromStore } from "../db.js";
 import { sortProjects, archiveProject, deleteProject } from "../LearnLeaf_Functions.jsx";
@@ -85,9 +86,7 @@ export default function ProjectsPage() {
 
         <div style={{ position: "relative", marginBottom: "20px", maxWidth: "340px" }}>
           <input className="ll-input" placeholder="Search projects..." value={search} onChange={e => setSearch(e.target.value)} style={{ paddingLeft: "36px" }} />
-          <svg style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", width: "16px", height: "16px", color: "#9ca3af" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-          </svg>
+          <Search aria-hidden="true" strokeWidth={2} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", width: "16px", height: "16px", color: "#9ca3af" }} />
         </div>
 
         {loading ? <LoadingSpinner /> : filtered.length === 0 ? (
