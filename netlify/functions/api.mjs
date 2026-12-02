@@ -32,7 +32,9 @@
  * Routes (all under /api, all JSON):
  *   GET    /api/summary                      overdue / due-today / due-soon counts + next tasks
  *   GET    /api/tasks?status=&subject=&project=&due_before=&due_after=
- *   POST   /api/tasks                        { taskName, ... }
+ *   POST   /api/tasks                        { taskName, ... }   (also subjects/projects:
+ *          an optional taskId / subjectId / projectId of letters, digits, - and _
+ *          makes a retried create answer 409 instead of adding a second record)
  *   GET    /api/tasks/:id
  *   PATCH  /api/tasks/:id                    any task fields; only the ones sent are changed
  *   DELETE /api/tasks/:id
@@ -299,6 +301,16 @@ function applyTaskDates(fields, body, existing) {
 }
 
 // null means "clear this field" -> delete it, so the doc looks like one the app wrote.
+// An id the caller chose (Hive keys its writes by a draft, so a retried create
+// finds its own record instead of adding a second). Otherwise the same style of
+// id the app makes: a millisecond timestamp.
+const ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
+export function newId(value, field) {
+  if (value === undefined || value === null || value === '') return `${Date.now()}`;
+  if (typeof value !== 'string' || !ID_RE.test(value)) throw new HttpError(400, `${field} may only use letters, digits, - and _ (at most 100)`);
+  return value;
+}
+
 const withDeletes = (fields, FieldValue) =>
   Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v === null ? FieldValue.delete() : v]));
 
@@ -353,8 +365,7 @@ async function handle(req, db, uid, segments) {
         taskSubject: db.doc('noneSubject/None'), taskProject: db.doc('noneProject/None'), taskLMSDetails: {},
         ...Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== null)),
       };
-      // Same style of id the app generates (a millisecond timestamp); an explicit taskId may be supplied.
-      const taskId = typeof body.taskId === 'string' && body.taskId ? body.taskId : `${Date.now()}`;
+      const taskId = newId(body.taskId, 'taskId');
       const ref = col('tasks').doc(taskId);
       if ((await ref.get()).exists) throw new HttpError(409, `Task ${taskId} already exists`);
       await ref.set(data);
@@ -387,7 +398,9 @@ async function handle(req, db, uid, segments) {
         subjectLMSDetails: {},
       };
       if (!data.subjectName) throw new HttpError(400, 'subjectName is required');
-      const ref = col('subjects').doc(`${Date.now()}`);
+      const subjectId = newId(body.subjectId, 'subjectId');
+      const ref = col('subjects').doc(subjectId);
+      if ((await ref.get()).exists) throw new HttpError(409, `Subject ${subjectId} already exists`);
       await ref.set(data);
       return json(201, { subject: subjectToJson(await ref.get()) });
     }
@@ -439,7 +452,9 @@ async function handle(req, db, uid, segments) {
         projectSubjects: (await subjectRefs(body.projectSubjects)) ?? [],
         ...Object.fromEntries(Object.entries(dueFields(body, null)).filter(([, v]) => v !== null)),
       };
-      const ref = col('projects').doc(`${Date.now()}`);
+      const projectId = newId(body.projectId, 'projectId');
+      const ref = col('projects').doc(projectId);
+      if ((await ref.get()).exists) throw new HttpError(409, `Project ${projectId} already exists`);
       await ref.set(data);
       return json(201, { project: projectToJson(await ref.get()) });
     }

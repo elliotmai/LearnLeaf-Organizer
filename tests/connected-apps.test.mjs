@@ -274,3 +274,15 @@ test('Hive passes for another app, forged, unconfirmed, or with no LearnLeaf acc
   for (const p of bad) await assert.rejects(resolveUser(db, hiveReq(p), { findUid }), (e) => e.status === 401);
   delete process.env.HIVE_PUBLIC_KEY;
 });
+
+// ------------------------------------------------------- caller-chosen ids --
+import { newId } from '../netlify/functions/api.mjs';
+
+test('a create may name its own id, but only a plain one', () => {
+  assert.equal(newId('hive-0a1b2c3d4e5f6a7b8c9d', 'taskId'), 'hive-0a1b2c3d4e5f6a7b8c9d');
+  assert.match(newId(undefined, 'taskId'), /^\d{13,}$/);
+  assert.match(newId('', 'subjectId'), /^\d{13,}$/);
+  for (const bad of ['a/b', '../x', 'x'.repeat(101), 42, 'has space']) {
+    assert.throws(() => newId(bad, 'projectId'), e => e.status === 400 && /projectId/.test(e.message));
+  }
+});
