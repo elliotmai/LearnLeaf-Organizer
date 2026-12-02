@@ -38,10 +38,14 @@ export default function TopBar() {
       <header style={{position:"sticky",top:0,zIndex:30,width:"100%",backgroundColor:"rgba(182,205,200,0.93)",backdropFilter:"blur(12px)",borderBottom:"1px solid rgba(182,205,200,0.6)",boxShadow:"0 1px 8px rgba(53,81,71,0.08)"}}>
         <div style={{maxWidth:"1280px",margin:"0 auto",padding:"0 1.5rem"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",height:"62px"}}>
-            <button onClick={() => navigate("/tasks")} style={{display:"flex",alignItems:"center",gap:"8px",background:"none",border:"none",cursor:"pointer"}}>
-              <div style={{width:"34px",height:"34px",borderRadius:"10px",background:"#355147",display:"flex",alignItems:"center",justifyContent:"center",color:"white",fontFamily:"Playfair Display,serif",fontWeight:700,fontSize:"13px",flexShrink:0}}>LL</div>
-              <span style={{fontFamily:"Playfair Display,serif",fontWeight:600,color:"#355147",fontSize:"1.2rem",letterSpacing:"-0.02em"}} className="ll-hidden-sm">LearnLeaf Organizer</span>
-            </button>
+            <div style={{display:"flex",alignItems:"center",gap:"10px",minWidth:0}}>
+              {/* Inside Hive: Hive's button goes here and Hive drops its own bar (hive-chrome.js, loaded in index.html). Empty otherwise. */}
+              <span data-hive-slot hidden style={{color:"#355147"}} />
+              <button onClick={() => navigate("/tasks")} style={{display:"flex",alignItems:"center",gap:"8px",background:"none",border:"none",cursor:"pointer"}}>
+                <div style={{width:"34px",height:"34px",borderRadius:"10px",background:"#355147",display:"flex",alignItems:"center",justifyContent:"center",color:"white",fontFamily:"Playfair Display,serif",fontWeight:700,fontSize:"13px",flexShrink:0}}>LL</div>
+                <span style={{fontFamily:"Playfair Display,serif",fontWeight:600,color:"#355147",fontSize:"1.2rem",letterSpacing:"-0.02em"}} className="ll-hidden-sm">LearnLeaf Organizer</span>
+              </button>
+            </div>
 
             <nav className="ll-desktop-nav" style={{display:"flex",alignItems:"center",gap:"2px"}}>
               {NAV.map(navBtn)}
