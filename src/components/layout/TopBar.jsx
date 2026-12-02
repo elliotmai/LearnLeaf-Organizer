@@ -1,15 +1,15 @@
 import React, { useState } from "react";
-import { Menu, X } from 'lucide-react';
+import { ListChecks, CalendarDays, BookOpen, FolderKanban, Archive, User, LogOut } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { logoutUser } from "../../LearnLeaf_Functions.jsx";
 import { useUser } from "../../UserState.jsx";
 
 const NAV = [
-  { path:"/tasks",    label:"Tasks"    },
-  { path:"/calendar", label:"Calendar" },
-  { path:"/subjects", label:"Subjects" },
-  { path:"/projects", label:"Projects" },
-  { path:"/archives", label:"Archive"  },
+  { path:"/tasks",    label:"Tasks",    icon:ListChecks   },
+  { path:"/calendar", label:"Calendar", icon:CalendarDays },
+  { path:"/subjects", label:"Subjects", icon:BookOpen     },
+  { path:"/projects", label:"Projects", icon:FolderKanban },
+  { path:"/archives", label:"Archive",  icon:Archive      },
 ];
 
 export default function TopBar() {
@@ -65,54 +65,44 @@ export default function TopBar() {
                 style={{padding:"5px 10px",borderRadius:"10px",background:"none",border:"none",cursor:"pointer",color:"#F3161E",fontSize:"0.875rem",fontWeight:500}}>
                 Logout
               </button>
-              <button className="ll-mobile-only" onClick={() => setMenuOpen(!menuOpen)}
-                style={{padding:"8px",borderRadius:"10px",background:"none",border:"none",cursor:"pointer",color:"#355147"}}>
-                {menuOpen ? <X size={22} strokeWidth={2} aria-hidden="true" /> : <Menu size={22} strokeWidth={2} aria-hidden="true" />}
+              {/* Phone: the avatar opens the account menu; pages live in the bottom tabs. */}
+              <button className="ll-mobile-only" onClick={() => setMenuOpen(!menuOpen)} aria-label="Account" aria-expanded={menuOpen}
+                style={{padding:"4px",borderRadius:"50%",background:"none",border:"none",cursor:"pointer"}}>
+                <div style={{width:"32px",height:"32px",borderRadius:"50%",background:"#355147",color:"white",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"13px",fontWeight:700}}>
+                  {(user?.name?.[0] || "U").toUpperCase()}
+                </div>
               </button>
             </div>
           </div>
         </div>
 
         {menuOpen && (
-          <div style={{borderTop:"1px solid rgba(182,205,200,0.6)",backgroundColor:"rgba(240,247,245,0.98)",padding:"12px 16px",display:"flex",flexDirection:"column",gap:"2px"}}>
-            {NAV.map(item => {
-              const active = location.pathname.startsWith(item.path);
-              return (
-                <button key={item.path} onClick={() => { navigate(item.path); setMenuOpen(false); }}
-                  style={{width:"100%",display:"flex",alignItems:"center",gap:"12px",padding:"11px 14px",borderRadius:"10px",fontSize:"0.9rem",fontWeight:500,border:"none",cursor:"pointer",textAlign:"left",transition:"all 150ms",
-                    background: active ? "#355147" : "transparent", color: active ? "white" : "#355147"}}>
-                  {item.label}
-                </button>
-              );
-            })}
-            <hr style={{border:"none",borderTop:"1px solid #e5e9e8",margin:"4px 0"}}/>
+          <div className="ll-mobile-only" style={{borderTop:"1px solid rgba(182,205,200,0.6)",backgroundColor:"rgba(240,247,245,0.98)",padding:"10px 16px",flexDirection:"column",gap:"2px"}}>
             <button onClick={() => { navigate("/profile"); setMenuOpen(false); }}
-              style={{width:"100%",display:"flex",padding:"11px 14px",borderRadius:"10px",fontSize:"0.9rem",fontWeight:500,border:"none",cursor:"pointer",color:"#355147",background:"transparent"}}>
-              👤 {user?.name || "Profile"}
+              style={{width:"100%",display:"flex",alignItems:"center",gap:"12px",padding:"11px 14px",borderRadius:"10px",fontSize:"0.9rem",fontWeight:500,border:"none",cursor:"pointer",color:"#355147",background:"transparent"}}>
+              <User size={18} aria-hidden="true" /> {user?.name || "Profile"}
             </button>
             <button onClick={handleLogout}
-              style={{width:"100%",display:"flex",padding:"11px 14px",borderRadius:"10px",fontSize:"0.9rem",fontWeight:500,border:"none",cursor:"pointer",color:"#F3161E",background:"transparent"}}>
-              Sign Out
+              style={{width:"100%",display:"flex",alignItems:"center",gap:"12px",padding:"11px 14px",borderRadius:"10px",fontSize:"0.9rem",fontWeight:500,border:"none",cursor:"pointer",color:"#c8141b",background:"transparent"}}>
+              <LogOut size={18} aria-hidden="true" /> Sign out
             </button>
           </div>
         )}
       </header>
 
-      {/* Mobile bottom tabs */}
-      <nav className="ll-mobile-bottom-nav" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:30,background:"white",borderTop:"1px solid #f0f4f2",boxShadow:"0 -2px 12px rgba(53,81,71,0.08)",display:"none"}}>
-        {NAV.slice(0,4).map(item => {
+      {/* Phone tabs: every page, with icons. */}
+      <nav className="ll-mobile-bottom-nav" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:30,background:"white",borderTop:"1px solid #e3ebe8",boxShadow:"0 -2px 12px rgba(53,81,71,0.08)",display:"none",paddingBottom:"var(--safe-bottom)"}}>
+        {NAV.map(item => {
           const active = location.pathname.startsWith(item.path);
+          const Icon = item.icon;
           return (
-            <button key={item.path} onClick={() => navigate(item.path)}
-              style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"8px 4px",fontSize:"11px",fontWeight:500,border:"none",background:"none",cursor:"pointer",color:active?"#355147":"#9ca3af",transition:"color 150ms"}}>
+            <button key={item.path} onClick={() => navigate(item.path)} aria-current={active ? "page" : undefined}
+              style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:"3px",minHeight:"56px",justifyContent:"center",padding:"6px 2px",fontSize:"11px",fontWeight:active?700:500,border:"none",background:"none",cursor:"pointer",color:active?"#355147":"#5f7069",transition:"color 150ms"}}>
+              <Icon size={21} strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
               {item.label}
             </button>
           );
         })}
-        <button onClick={() => navigate("/profile")}
-          style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"8px 4px",fontSize:"11px",fontWeight:500,border:"none",background:"none",cursor:"pointer",color:location.pathname==="/profile"?"#355147":"#9ca3af"}}>
-          Profile
-        </button>
       </nav>
 
       <style>{`
@@ -122,7 +112,7 @@ export default function TopBar() {
           .ll-hidden-sm { display:none; }
           .ll-mobile-only { display:flex !important; }
           .ll-mobile-bottom-nav { display:flex !important; }
-          .page-mobile-pad { padding-bottom: 44px !important; }
+          .page-mobile-pad { padding-bottom: calc(68px + var(--safe-bottom)) !important; }
         }
         @media (min-width:768px) {
           .ll-mobile-only { display:none !important; }
