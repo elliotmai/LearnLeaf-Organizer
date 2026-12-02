@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.02',
+    date: 'December 2026',
+    items: [
+      '📱 On a phone, every page now has its own tab with an icon at the bottom, Archive included. Tap your initial at the top for your profile and to sign out.',
+    ],
+  },
+  {
     version: '2026.12.01',
     date: 'December 2026',
     items: [

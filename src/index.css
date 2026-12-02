@@ -4,6 +4,9 @@
 
 @layer base {
   * { box-sizing: border-box; }
+  /* Hive's frame already clears the notch and home bar, so framed pages zero these. */
+  :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+  html.in-frame { --safe-top: 0px; --safe-bottom: 0px; }
   html { scroll-behavior: smooth; }
   html, body {
     /* Prevents stray horizontal overflow from forcing mobile browsers to
