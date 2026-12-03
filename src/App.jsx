@@ -28,7 +28,7 @@ function AppInner() {
       <div style={{ flex:"1 0 auto", display:"flex", flexDirection:"column" }}>
         <Outlet />
       </div>
-      <footer className="page-mobile-pad" style={{ flexShrink:0, display:"flex", justifyContent:"center", padding:"10px 16px", borderTop:"1px solid #f0f4f2", background:"#f8faf9" }}>
+      <footer className="page-mobile-pad ll-desktop-only" style={{ flexShrink:0, display:"flex", justifyContent:"center", padding:"10px 16px", borderTop:"1px solid #f0f4f2", background:"#f8faf9" }}>
         <a
           href="https://ticketbooth.netlify.app/"
           target="_blank"
