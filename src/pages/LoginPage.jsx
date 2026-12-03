@@ -4,6 +4,7 @@ import { finishLogin, loginUser, loginWithGoogle } from "../LearnLeaf_Functions.
 import { useUser } from "../UserState.jsx";
 import { auth, authReady } from "../firebase.js";
 import { connectHive, inHive, onSharedDomain, signInFromSharedSession } from "../hive.js";
+import SplashScreen from "../SplashScreen.jsx";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -51,6 +52,9 @@ export default function LoginPage() {
     catch(err) { alert(`Google login failed: ${err.message}`); }
   };
 
+  // While Hive might still sign us in, don't flash the manual sign-in form.
+  if (hive === "waiting") return <SplashScreen message="Signing you in with Hive…" />;
+
   return (
     <div style={{ flex:1,display:"flex",alignItems:"center",justifyContent:"center",padding:"24px",background:"linear-gradient(135deg,#f0f7f5 0%,#e8f2ef 50%,#f5f0f8 100%)" }}>
       <div style={{ width:"100%",maxWidth:"420px" }}>
@@ -61,9 +65,9 @@ export default function LoginPage() {
           <p style={{ color:"#907474",fontSize:"0.9rem",margin:0 }}>Streamlining success, one task at a time</p>
         </div>
 
-        {hive && (
+        {hive === "failed" && (
           <p role="status" style={{ textAlign:"center",color:"#6b7280",fontSize:"0.9rem",margin:"0 0 16px" }}>
-            {hive === "waiting" ? "Signing you in with Hive…" : "Couldn’t sign in with Hive. Sign in below instead."}
+            Couldn’t sign in with Hive. Sign in below instead.
           </p>
         )}
 

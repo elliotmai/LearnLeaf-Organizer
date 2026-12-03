@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.03',
+    date: 'December 2026',
+    items: [
+      '🐝 Opening LearnLeaf from Hive no longer flashes the sign-in form first — it waits for Hive to sign you in.',
+    ],
+  },
+  {
     version: '2026.12.02',
     date: 'December 2026',
     items: [
