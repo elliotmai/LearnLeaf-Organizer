@@ -30,6 +30,13 @@
       padding-right: 12px !important;
     }
   }
+  /* The fixed bottom tab bar grew a "Report a bug" line below the tabs;
+     give page content enough bottom padding to clear it on phones. */
+  @media (max-width: 767px) {
+    main {
+      padding-bottom: 104px !important;
+    }
+  }
 }
 
 /* Phones and tablets: form fields at 16px so iOS doesn't zoom in on focus

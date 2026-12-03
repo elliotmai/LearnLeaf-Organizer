@@ -91,18 +91,24 @@ export default function TopBar() {
       </header>
 
       {/* Phone tabs: every page, with icons. */}
-      <nav className="ll-mobile-bottom-nav" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:30,background:"white",borderTop:"1px solid #e3ebe8",boxShadow:"0 -2px 12px rgba(53,81,71,0.08)",display:"none",paddingBottom:"var(--safe-bottom)"}}>
-        {NAV.map(item => {
-          const active = location.pathname.startsWith(item.path);
-          const Icon = item.icon;
-          return (
-            <button key={item.path} onClick={() => navigate(item.path)} aria-current={active ? "page" : undefined}
-              style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:"3px",minHeight:"56px",justifyContent:"center",padding:"6px 2px",fontSize:"11px",fontWeight:active?700:500,border:"none",background:"none",cursor:"pointer",color:active?"#355147":"#5f7069",transition:"color 150ms"}}>
-              <Icon size={21} strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
-              {item.label}
-            </button>
-          );
-        })}
+      <nav className="ll-mobile-bottom-nav" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:30,background:"white",borderTop:"1px solid #e3ebe8",boxShadow:"0 -2px 12px rgba(53,81,71,0.08)",display:"none",flexDirection:"column",paddingBottom:"var(--safe-bottom)"}}>
+        <div style={{display:"flex"}}>
+          {NAV.map(item => {
+            const active = location.pathname.startsWith(item.path);
+            const Icon = item.icon;
+            return (
+              <button key={item.path} onClick={() => navigate(item.path)} aria-current={active ? "page" : undefined}
+                style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:"3px",minHeight:"56px",justifyContent:"center",padding:"6px 2px",fontSize:"11px",fontWeight:active?700:500,border:"none",background:"none",cursor:"pointer",color:active?"#355147":"#5f7069",transition:"color 150ms"}}>
+                <Icon size={21} strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <a href="https://ticketbooth.netlify.app/" target="_blank" rel="noopener noreferrer"
+          style={{display:"block",textAlign:"center",padding:"0 0 6px",fontSize:"0.68rem",fontWeight:500,color:"#9ca3af",textDecoration:"none"}}>
+          Report a bug or request a feature
+        </a>
       </nav>
 
       <style>{`

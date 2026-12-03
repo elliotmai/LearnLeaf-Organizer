@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.03.1',
+    date: 'December 2026',
+    items: [
+      '🐞 On a phone, "Report a bug or request a feature" now sits right below your tabs at the bottom, so it\'s always a tap away.',
+    ],
+  },
+  {
     version: '2026.12.03',
     date: 'December 2026',
     items: [
