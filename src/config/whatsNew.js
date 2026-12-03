@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.03.2',
+    date: 'December 2026',
+    items: [
+      '📌 Fixed: on an iPhone with LearnLeaf installed as an app, the top bar could scroll away on some pages instead of staying put.',
+    ],
+  },
+  {
     version: '2026.12.03.1',
     date: 'December 2026',
     items: [
