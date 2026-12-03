@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence, setPersistence } from 'firebase/auth';
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -13,39 +13,20 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+
+// Saved sign-in: IndexedDB first, localStorage if IndexedDB won't open. Firebase
+// picks the first that works and finds a sign-in saved in either, so the person
+// stays signed in, inside Hive's frame as much as in a tab of its own.
+//
+// This used to be getAuth() and then setPersistence() after a home-made
+// IndexedDB test. When that test failed for a moment (it can on a phone's cold
+// start) setPersistence moved the sign-in, or dropped it to memory only, and
+// the next open showed the login page until Hive signed in again.
+export const auth = initializeAuth(app, {
+  persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+  popupRedirectResolver: browserPopupRedirectResolver, // "Continue with Google"
+});
 export const firestore = getFirestore(app);
 
-// Resolves when auth persistence is configured — await this before any sign-in call
-export const authReady = (async () => {
-  // Pre-test IndexedDB before letting Firebase attempt it.
-  // In some deployed environments (Safari ITP, incognito, certain hosts)
-  // Firebase's own internal IDB open throws an unrecoverable error.
-  const idbAvailable = await new Promise(resolve => {
-    try {
-      const req = indexedDB.open('__firebase_idb_test__');
-      req.onsuccess = () => { req.result.close(); indexedDB.deleteDatabase('__firebase_idb_test__'); resolve(true); };
-      req.onerror = () => resolve(false);
-      req.onblocked = () => resolve(false);
-    } catch {
-      resolve(false);
-    }
-  });
-
-  if (idbAvailable) {
-    try {
-      await setPersistence(auth, indexedDBLocalPersistence);
-      return;
-    } catch { /* fall through */ }
-  }
-
-  try {
-    await setPersistence(auth, browserLocalPersistence);
-  } catch {
-    try {
-      await setPersistence(auth, inMemoryPersistence);
-    } catch {
-      // Give up — auth will still work, just without guaranteed persistence
-    }
-  }
-})();
+/** Resolves once the saved sign-in (if any) has loaded. Await before signing in. */
+export const authReady = auth.authStateReady();

@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.03',
+    date: 'December 2026',
+    items: [
+      '🔐 Inside Hive, LearnLeaf keeps you signed in and opens straight to your tasks, with no login page flashing up first.',
+    ],
+  },
+  {
     version: '2026.12.02',
     date: 'December 2026',
     items: [

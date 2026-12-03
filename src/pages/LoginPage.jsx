@@ -4,6 +4,10 @@ import { finishLogin, loginUser, loginWithGoogle } from "../LearnLeaf_Functions.
 import { useUser } from "../UserState.jsx";
 import { auth, authReady } from "../firebase.js";
 import { connectHive, inHive, onSharedDomain, signInFromSharedSession } from "../hive.js";
+import SplashScreen from "../SplashScreen.jsx";
+
+/** How long to wait for Hive to answer before showing the login form anyway. */
+const HIVE_WAIT_MS = 8000;
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -21,6 +25,13 @@ export default function LoginPage() {
     onSignedOut: () => setHive(null),
     onError: () => setHive("failed"),
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Hive didn't answer (an old Hive, or it's offline): show the form after all.
+  useEffect(() => {
+    if (hive !== "waiting") return;
+    const t = setTimeout(() => setHive((h) => (h === "waiting" ? "failed" : h)), HIVE_WAIT_MS);
+    return () => clearTimeout(t);
+  }, [hive]);
 
   // Outside Hive, on Hive's shared domain: one login with Hive there too.
   useEffect(() => {
@@ -51,6 +62,10 @@ export default function LoginPage() {
     catch(err) { alert(`Google login failed: ${err.message}`); }
   };
 
+  // Waiting on Hive's sign-in: keep the loading screen up rather than flash the
+  // login form, which Hive is about to make unnecessary.
+  if (hive === "waiting") return <SplashScreen message="Signing you in with Hive..." />;
+
   return (
     <div style={{ flex:1,display:"flex",alignItems:"center",justifyContent:"center",padding:"24px",background:"linear-gradient(135deg,#f0f7f5 0%,#e8f2ef 50%,#f5f0f8 100%)" }}>
       <div style={{ width:"100%",maxWidth:"420px" }}>
@@ -63,7 +78,7 @@ export default function LoginPage() {
 
         {hive && (
           <p role="status" style={{ textAlign:"center",color:"#6b7280",fontSize:"0.9rem",margin:"0 0 16px" }}>
-            {hive === "waiting" ? "Signing you in with Hive…" : "Couldn’t sign in with Hive. Sign in below instead."}
+            Couldn’t sign in with Hive. Sign in below instead.
           </p>
         )}
 
