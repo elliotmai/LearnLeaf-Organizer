@@ -47,6 +47,6 @@ branch or preview deploys. About 590 pushes a month to `main` cost roughly
 - **Never push a lone tweak, docs change or fix-up to `main`.**
 - **Unless the request says otherwise.** An explicit instruction beats this
   default.
-- Netlify needs branch deploys on for `dev` and `sandbox` (Site configuration
-  > Build & deploy > Branches and deploy contexts). Previews and branch
-  deploys cost 0 credits.
+- Netlify needs branch deploys on for `dev` and `sandbox` (Site configuration,
+  then Build and deploy, then Branches and deploy contexts). Previews and
+  branch deploys cost 0 credits.
