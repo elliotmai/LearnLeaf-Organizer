@@ -26,12 +26,20 @@ Rules that make it useful rather than decorative:
 - **Keep it under about 15 words.** It has to survive being summarized into
   the session's status line, which is where the dashboard actually reads it.
 
-## Push straight to main
+## Land on `staging`, release to `main` in batches
 
-Commit and push your work directly to `main`. That is the default for every
-change — no feature branch, no pull request, no waiting on a review.
+Netlify charges 15 credits for every production deploy (any push to `main`)
+and nothing for branch or preview deploys. At about 590 pushes a month that
+was roughly 8,900 credits against 3,000 included, so `main` is a release
+branch now, not a place to land each change.
 
-- **Unless the request says otherwise.** Asked for a branch, a PR, or a review
-  first? Do that instead — an explicit instruction beats this default.
-- **Push as soon as the work stands on its own.** A commit that never leaves
-  the session has not landed, and nothing else is collecting it.
+- **Land work on `staging`.** Push there as soon as the work stands on its
+  own. It gets a free branch deploy to test on. Create `staging` from `main`
+  if it does not exist.
+- **Release by merging `staging` into `main` once per batch**, about once or
+  twice a day, or when Eli asks for something live now. Before releasing,
+  check other threads for ready work in this repo so it ships in one deploy.
+- **Never push a lone tweak, docs change or fix-up to `main`.** It waits for
+  the next batch. Get it right on `staging` first.
+- **Unless the request says otherwise.** Asked for a branch, a PR, or a
+  review first? Do that instead — an explicit instruction beats this default.
