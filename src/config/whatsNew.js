@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.05.9',
+    date: 'December 2026',
+    items: [
+      "LearnLeaf opens faster: the calendar now loads only when you open it.",
+    ],
+  },
+  {
     version: '2026.12.03.2',
     date: 'December 2026',
     items: [

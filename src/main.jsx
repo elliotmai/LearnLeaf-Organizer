@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider, createBrowserRouter, Navigate } from "react-router-dom";
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
@@ -16,7 +16,8 @@ import ProjectsPage from "./pages/ProjectsPage.jsx";
 import ProjectTasksPage from "./pages/ProjectTasksPage.jsx";
 import UserProfilePage from "./pages/UserProfilePage.jsx";
 import ArchivePage from "./pages/ArchivePage.jsx";
-import CalendarPage from "./pages/CalendarPage.jsx";
+// The calendar pulls in a big calendar library, so it loads only when opened.
+const CalendarPage = lazy(() => import("./pages/CalendarPage.jsx"));
 
 serviceWorkerRegistration.register();
 
@@ -53,7 +54,7 @@ const router = createBrowserRouter([{
     { path: "projects/:projectId",    element: <ProtectedRoute><ProjectTasksPage /></ProtectedRoute> },
     { path: "profile",                element: <ProtectedRoute><UserProfilePage /></ProtectedRoute> },
     { path: "archives",               element: <ProtectedRoute><ArchivePage /></ProtectedRoute> },
-    { path: "calendar",               element: <ProtectedRoute><CalendarPage /></ProtectedRoute> },
+    { path: "calendar",               element: <ProtectedRoute><Suspense fallback={<SplashScreen />}><CalendarPage /></Suspense></ProtectedRoute> },
   ],
 }]);
 
