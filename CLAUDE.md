@@ -26,20 +26,27 @@ Rules that make it useful rather than decorative:
 - **Keep it under about 15 words.** It has to survive being summarized into
   the session's status line, which is where the dashboard actually reads it.
 
-## Land on `staging`, release to `main` in batches
+## Branches: sandbox, dev, main
 
-Netlify charges 15 credits for every production deploy (any push to `main`)
-and nothing for branch or preview deploys. At about 590 pushes a month that
-was roughly 8,900 credits against 3,000 included, so `main` is a release
-branch now, not a place to land each change.
+Netlify charges 15 credits for every production deploy and nothing for
+branch or preview deploys. About 590 pushes a month to `main` cost roughly
+8,900 credits against 3,000 included, so `main` only moves in batches.
 
-- **Land work on `staging`.** Push there as soon as the work stands on its
-  own. It gets a free branch deploy to test on. Create `staging` from `main`
-  if it does not exist.
-- **Release by merging `staging` into `main` once per batch**, about once or
-  twice a day, or when Eli asks for something live now. Before releasing,
-  check other threads for ready work in this repo so it ships in one deploy.
-- **Never push a lone tweak, docs change or fix-up to `main`.** It waits for
-  the next batch. Get it right on `staging` first.
-- **Unless the request says otherwise.** Asked for a branch, a PR, or a
-  review first? Do that instead — an explicit instruction beats this default.
+- **`main` is prod.** It is the only branch that makes a production deploy.
+  Do not push or merge to it except to release (below).
+- **`dev` is the integrated staging branch.** Land finished work here: push
+  to `dev` or open PRs into it. It gets a free branch deploy to test on.
+- **`sandbox` is for experiments.** Free branch deploy, may be reset to `dev`
+  at any time. Nothing on it ships until it is merged into `dev`.
+- **Release by merging `dev` into `main`**, one batch about once or twice a
+  day. Before releasing, check other threads for ready work in this repo so
+  it ships in one deploy.
+- **Urgent fix?** When Eli says it is urgent or production is broken, merge
+  `dev` (or the fix) to `main` right away and say so. Otherwise it waits for
+  the batch.
+- **Never push a lone tweak, docs change or fix-up to `main`.**
+- **Unless the request says otherwise.** An explicit instruction beats this
+  default.
+- Netlify needs branch deploys on for `dev` and `sandbox` (Site configuration
+  > Build & deploy > Branches and deploy contexts). Previews and branch
+  deploys cost 0 credits.
