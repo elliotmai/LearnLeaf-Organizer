@@ -14,6 +14,13 @@
  */
 export const WHATS_NEW = [
   {
+    version: '2026.12.07',
+    date: 'December 2026',
+    items: [
+      '📱 Fixed: on a phone the page could wiggle sideways. It now stays put and fits the screen.',
+    ],
+  },
+  {
     version: '2026.12.05.9',
     date: 'December 2026',
     items: [
