@@ -28,5 +28,7 @@ export const HIVE_PUBLIC_KEY = 'MCowBQYDK2VwAyEAD+9fPYhGN9ftY8MGu8oQZdgfSMZL7coC
  * you in from it even outside Hive. All public by design.
  */
 export const SHARED_DOMAIN = 'flyingdoublemranch.com';
-export const SUPABASE_URL = 'https://fcjiummxpacwriwopcho.supabase.co';
-export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fZo1FUg_j4O1EHH-W2Jr1A_4P8W3o2S';
+// The dev-- and sandbox-- branch deploys use Hive's dev database branch, so nothing tried there touches real data.
+const ON_DEV_DEPLOY = typeof location !== 'undefined' && /^(dev|sandbox)--[a-z0-9-]+\.netlify\.app$/.test(location.hostname);
+export const SUPABASE_URL = ON_DEV_DEPLOY ? 'https://qhnpylohyxtxlcmzxtss.supabase.co' : 'https://fcjiummxpacwriwopcho.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = ON_DEV_DEPLOY ? 'sb_publishable_657XRx6ZUmVWJkcbBy6y-g_SasaIk5-' : 'sb_publishable_fZo1FUg_j4O1EHH-W2Jr1A_4P8W3o2S';
