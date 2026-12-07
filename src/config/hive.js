@@ -7,6 +7,10 @@
 /** This app's id in Hive's catalog (Fridge-Board src/config/catalog.js). Passes are made for it. */
 export const HIVE_APP_ID = 'learnleaf';
 
+/**
+ * On the dev and sandbox Hive, passes are signed with a separate dev key: this site's Branch deploys
+ * environment sets HIVE_PUBLIC_KEY to its public half, which the functions read before the built-in one.
+ */
 /** Where Hive lives. The page only trusts messages from here. */
 export const HIVE_ORIGIN = 'https://hive.flyingdoublemranch.com';
 /**
