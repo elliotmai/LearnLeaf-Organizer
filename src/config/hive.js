@@ -34,5 +34,5 @@ export const HIVE_PUBLIC_KEY = 'MCowBQYDK2VwAyEAD+9fPYhGN9ftY8MGu8oQZdgfSMZL7coC
 export const SHARED_DOMAIN = 'flyingdoublemranch.com';
 // The dev-- and sandbox-- branch deploys use Hive's dev database branch, so nothing tried there touches real data.
 const ON_DEV_DEPLOY = typeof window !== 'undefined' && /^(dev|sandbox)--[a-z0-9-]+\.netlify\.app$/.test(window.location.hostname);
-export const SUPABASE_URL = ON_DEV_DEPLOY ? 'https://qhnpylohyxtxlcmzxtss.supabase.co' : 'https://fcjiummxpacwriwopcho.supabase.co';
-export const SUPABASE_PUBLISHABLE_KEY = ON_DEV_DEPLOY ? 'sb_publishable_657XRx6ZUmVWJkcbBy6y-g_SasaIk5-' : 'sb_publishable_fZo1FUg_j4O1EHH-W2Jr1A_4P8W3o2S';
+export const SUPABASE_URL = ON_DEV_DEPLOY ? 'https://tlnexcgdobbgqmlgvujg.supabase.co' : 'https://fcjiummxpacwriwopcho.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = ON_DEV_DEPLOY ? 'sb_publishable_sQF-X7NXiKpI4-7Rq5EyPw_QYkP-NEu' : 'sb_publishable_fZo1FUg_j4O1EHH-W2Jr1A_4P8W3o2S';
