@@ -9,8 +9,15 @@ export const HIVE_APP_ID = 'learnleaf';
 
 /** Where Hive lives. The page only trusts messages from here. */
 export const HIVE_ORIGIN = 'https://hive.flyingdoublemranch.com';
-/** Hive's earlier address, still accepted while open copies catch up. */
-export const HIVE_OLD_ORIGINS = ['https://fridge-board-7u23.netlify.app'];
+/**
+ * Hive's earlier address, still accepted while open copies catch up, and the dev and sandbox
+ * Hive (branch deploys of Hive's site), which frame this app's dev and sandbox copies.
+ */
+export const HIVE_OLD_ORIGINS = [
+  'https://fridge-board-7u23.netlify.app',
+  'https://dev--fridge-board-7u23.netlify.app',
+  'https://sandbox--fridge-board-7u23.netlify.app',
+];
 
 /** Checks Hive passes. Matches HIVE_SIGNING_KEY in Hive's Netlify settings. */
 export const HIVE_PUBLIC_KEY = 'MCowBQYDK2VwAyEAD+9fPYhGN9ftY8MGu8oQZdgfSMZL7coC6pZ812weWVE=';
