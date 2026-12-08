@@ -7,6 +7,10 @@
 /** This app's id in Hive's catalog (Fridge-Board src/config/catalog.js). Passes are made for it. */
 export const HIVE_APP_ID = 'learnleaf';
 
+/**
+ * On the dev and sandbox Hive, passes are signed with a separate dev key: this site's Branch deploys
+ * environment sets HIVE_PUBLIC_KEY to its public half, which the functions read before the built-in one.
+ */
 /** Where Hive lives. The page only trusts messages from here. */
 export const HIVE_ORIGIN = 'https://hive.flyingdoublemranch.com';
 /**
@@ -28,5 +32,7 @@ export const HIVE_PUBLIC_KEY = 'MCowBQYDK2VwAyEAD+9fPYhGN9ftY8MGu8oQZdgfSMZL7coC
  * you in from it even outside Hive. All public by design.
  */
 export const SHARED_DOMAIN = 'flyingdoublemranch.com';
-export const SUPABASE_URL = 'https://fcjiummxpacwriwopcho.supabase.co';
-export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fZo1FUg_j4O1EHH-W2Jr1A_4P8W3o2S';
+// The dev-- and sandbox-- branch deploys use Hive's dev database branch, so nothing tried there touches real data.
+const ON_DEV_DEPLOY = typeof window !== 'undefined' && /^(dev|sandbox)--[a-z0-9-]+\.netlify\.app$/.test(window.location.hostname);
+export const SUPABASE_URL = ON_DEV_DEPLOY ? 'https://tlnexcgdobbgqmlgvujg.supabase.co' : 'https://fcjiummxpacwriwopcho.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = ON_DEV_DEPLOY ? 'sb_publishable_sQF-X7NXiKpI4-7Rq5EyPw_QYkP-NEu' : 'sb_publishable_fZo1FUg_j4O1EHH-W2Jr1A_4P8W3o2S';
